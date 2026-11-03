@@ -83,11 +83,11 @@ app.use((err, req, res, next) => {
     return res.status(400).json({
       success: false,
       message:
-        "File upload failed. Maximum file size is 10MB.",
+        "File upload failed. Maximum file size is 50MB.",
     });
   }
 
-  if (err.message?.includes("Only PDF")) {
+  if (err.message?.includes("Only PDF") || err.message?.includes("Only PDF and DOCX")) {
     return res.status(400).json({
       success: false,
       message: err.message,

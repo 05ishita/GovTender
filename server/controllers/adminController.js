@@ -13,6 +13,8 @@ const getAdminStats = async (req, res) => {
       openTenders,
       totalApplications,
       selectedApplications,
+      pendingVerifications,
+      activeApplications,
     ] = await Promise.all([
       User.countDocuments(),
       User.countDocuments({ role: "contractor" }),
@@ -22,6 +24,13 @@ const getAdminStats = async (req, res) => {
       Tender.countDocuments({ status: "open" }),
       Application.countDocuments(),
       Application.countDocuments({ status: "selected" }),
+      User.countDocuments({
+        role: { $in: ["contractor", "writer"] },
+        isVerified: false,
+      }),
+      Application.countDocuments({
+        status: { $in: ["pending", "shortlisted"] },
+      }),
     ]);
 
     res.json({
@@ -31,10 +40,14 @@ const getAdminStats = async (req, res) => {
         contractors,
         writers,
         admins,
+        marketplaceUsers: contractors + writers,
         totalTenders,
         openTenders,
+        activeTenders: openTenders,
         totalApplications,
         selectedApplications,
+        pendingVerifications,
+        activeApplications,
       },
     });
   } catch (error) {
@@ -71,16 +84,17 @@ const updateUserStatus = async (req, res) => {
   try {
     const { isVerified } = req.body;
 
+    if (typeof isVerified !== "boolean") {
+      return res.status(400).json({
+        success: false,
+        message: "isVerified must be a boolean.",
+      });
+    }
+
     const user = await User.findByIdAndUpdate(
       req.params.id,
-      {
-        $set: {
-          isVerified: Boolean(isVerified),
-        },
-      },
-      {
-        new: true,
-      }
+      { $set: { isVerified } },
+      { new: true, runValidators: true }
     ).select("-password");
 
     if (!user) {

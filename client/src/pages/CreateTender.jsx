@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -113,16 +113,23 @@ const CreateTender = () => {
         formData.append("document", document);
       }
 
-      await api.post("/tenders", formData, {
+      const response = await api.post("/tenders", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
       });
 
+      const createdTenderId =
+        response.data?.tender?._id || response.data?.tender?.id;
+
       setSuccess("Tender posted successfully.");
 
       setTimeout(() => {
-        navigate("/my-tenders");
+        if (createdTenderId) {
+          navigate(`/tenders/${createdTenderId}/writers`);
+        } else {
+          navigate("/my-tenders");
+        }
       }, 800);
     } catch (err) {
       setError(

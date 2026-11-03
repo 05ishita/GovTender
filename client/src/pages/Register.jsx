@@ -188,7 +188,7 @@ const Register = () => {
                   <input id="register-name" autoComplete="name" name="name"
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="Ishita Singh"
+                    placeholder="Your full name"
                     className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                   />
                 </div>
@@ -316,6 +316,8 @@ const Register = () => {
 };
 
 export default Register;
+
+
 
 
 

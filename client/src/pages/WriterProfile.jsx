@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -249,7 +249,7 @@ const WriterProfile = () => {
               Expected Rate
             </p>
             <p className="mt-1 text-xl font-bold text-slate-900">
-              â‚¹
+              ₹
               {Number(
                 writer.expectedRate || 0
               ).toLocaleString("en-IN")}
@@ -345,7 +345,7 @@ const WriterProfile = () => {
 
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-slate-700">
-                Expected Rate (â‚¹)
+                Expected Rate (₹)
               </span>
               <input
                 name="expectedRate"
