@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Loader2, MessageSquare, Star, Send } from "lucide-react";
 import api from "../services/api";
+import { useAuth } from "../hooks/useAuth";
 
 const Reviews = () => {
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
   const [reviews, setReviews] = useState([]);
   const [average, setAverage] = useState(0);
   const [collaborations, setCollaborations] = useState([]);
@@ -19,14 +22,17 @@ const Reviews = () => {
       setLoading(true);
       setError("");
 
-      const [reviewsResponse, eligibleResponse] = await Promise.all([
-        api.get("/reviews/me"),
-        api.get("/reviews/eligible"),
-      ]);
+      const reviewsResponse = await api.get("/reviews/me");
 
       setReviews(reviewsResponse.data.reviews || []);
       setAverage(reviewsResponse.data.averageRating || 0);
-      setCollaborations(eligibleResponse.data.collaborations || []);
+
+      if (!isAdmin) {
+        const eligibleResponse = await api.get("/reviews/eligible");
+        setCollaborations(eligibleResponse.data.collaborations || []);
+      } else {
+        setCollaborations([]);
+      }
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -43,7 +49,7 @@ const Reviews = () => {
     }, 0);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isAdmin]);
 
   const submitReview = async (event) => {
     event.preventDefault();
@@ -96,6 +102,11 @@ const Reviews = () => {
         </p>
       </div>
 
+      {isAdmin && (
+        <div className="rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-700">
+          Administrator view is read-only. Reviews are displayed for monitoring.
+        </div>
+      )}
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           {error}
@@ -122,7 +133,7 @@ const Reviews = () => {
         </div>
       </div>
 
-      {collaborations.some((item) => !item.alreadyReviewed) && (
+      {!isAdmin && collaborations.some((item) => !item.alreadyReviewed) && (
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-blue-50 p-3 text-blue-700">
@@ -160,13 +171,13 @@ const Reviews = () => {
         </section>
       )}
 
-      {selected && (
+      {!isAdmin && selected && (
         <form onSubmit={submitReview} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-xl font-bold text-slate-900">Write your review</h2>
               <p className="mt-1 text-sm text-slate-500">
-                {selected.reviewee.name} Â· {selected.tender.title}
+                {selected.reviewee.name} | {selected.tender.title}
               </p>
             </div>
             <button type="button" onClick={() => setSelected(null)} className="text-sm font-semibold text-slate-500 hover:text-slate-900">
@@ -214,7 +225,7 @@ const Reviews = () => {
         <div className="rounded-2xl border bg-white p-10 text-center">
           <MessageSquare className="mx-auto text-slate-300" size={45} />
           <h2 className="mt-4 font-bold">No reviews yet</h2>
-          <p className="mt-2 text-sm text-slate-500">Reviews will appear here after completed collaborations.</p>
+          <p className="mt-2 text-sm text-slate-500">Reviews will automatically populate once your first tender collaboration is completed. Learn how reviews work.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -241,3 +252,5 @@ const Reviews = () => {
 };
 
 export default Reviews;
+
+

@@ -186,7 +186,7 @@ const TenderDetails = () => {
 
                 <p className="mt-2 font-bold text-slate-900">
                   {tender.budget
-                    ? `â‚¹${Number(tender.budget).toLocaleString("en-IN")}`
+                    ? `₹${Number(tender.budget).toLocaleString("en-IN")}`
                     : "Negotiable"}
                 </p>
               </div>

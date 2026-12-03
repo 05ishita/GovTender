@@ -227,7 +227,7 @@ const Applications = () => {
                       Proposed Rate
                     </p>
                     <p className="mt-1 text-lg font-bold text-slate-900">
-                      â‚¹{Number(application.proposedRate || 0).toLocaleString("en-IN")}
+                      ₹{Number(application.proposedRate || 0).toLocaleString("en-IN")}
                     </p>
                   </div>
 

@@ -70,7 +70,7 @@ const NotificationsMenu = () => {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-12 z-50 w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="fixed right-4 top-20 z-50 w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:absolute sm:right-0 sm:top-12">
           <div className="flex items-center justify-between border-b px-4 py-3">
             <div>
               <h3 className="font-bold text-slate-900">Notifications</h3>

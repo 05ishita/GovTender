@@ -1,3 +1,6 @@
+const { PDFParse } = require("pdf-parse");
+const mammoth = require("mammoth");
+
 const { GoogleGenAI } = require("@google/genai");
 
 const sleep = (ms) =>
@@ -10,6 +13,64 @@ const MODELS = [
   "gemini-3.5-flash",
   "gemini-2.5-flash",
 ];
+
+
+const extractRfpUpload = async (req, res, next) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select a PDF or DOCX file.",
+      });
+    }
+
+    const fileName = req.file.originalname.toLowerCase();
+    let extractedText = "";
+
+    if (fileName.endsWith(".pdf")) {
+      const parser = new PDFParse({ data: req.file.buffer });
+      try {
+        const result = await parser.getText();
+        extractedText = result?.text || "";
+      } finally {
+        await parser.destroy();
+      }
+    } else if (fileName.endsWith(".docx")) {
+      const result = await mammoth.extractRawText({ buffer: req.file.buffer });
+      extractedText = result.value || "";
+    } else {
+      return res.status(400).json({
+        success: false,
+        message: "Only PDF and DOCX files are supported.",
+      });
+    }
+
+    extractedText = extractedText.trim();
+
+    if (!extractedText) {
+      return res.status(422).json({
+        success: false,
+        message: "No readable text found. The file may be scanned; please paste its text manually.",
+      });
+    }
+
+    if (extractedText.length > 150000) {
+      extractedText = extractedText.slice(0, 150000);
+    }
+
+    return res.json({
+      success: true,
+      fileName: req.file.originalname,
+      text: extractedText,
+    });
+  } catch (error) {
+    console.error("RFP document extraction error:", error);
+    return res.status(400).json({
+      success: false,
+      message: "Could not extract text from this document. Please try another file.",
+    });
+  }
+};
 
 const analyzeRfp = async (req, res) => {
   try {
@@ -199,4 +260,5 @@ ${text}
 
 module.exports = {
   analyzeRfp,
+  extractRfpUpload,
 };

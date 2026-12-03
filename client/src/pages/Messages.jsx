@@ -125,7 +125,7 @@ const Messages = () => {
         </div>
       )}
 
-      <div className="grid min-h-[600px] overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-[300px_1fr]">
+      <div className="grid min-h-[600px] overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]">
         <aside className="border-b border-slate-200 lg:border-b-0 lg:border-r">
           <div className="border-b p-4">
             <h2 className="font-bold">Conversations</h2>
@@ -135,8 +135,14 @@ const Messages = () => {
             <div className="p-6 text-center">
               <MessageCircle className="mx-auto text-slate-300" size={35} />
               <p className="mt-3 text-sm text-slate-500">
-                No conversations yet.
-              </p>
+  No conversations yet.
+</p>
+<Link
+  to="/recommended-writers"
+  className="mt-4 inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+>
+  Browse Verified Writers
+</Link>
             </div>
           ) : (
             conversations.map((conversation) => (
@@ -276,6 +282,12 @@ const Messages = () => {
                 <p className="mt-2 text-sm text-slate-500">
                   Choose a contractor or bid writer to start messaging.
                 </p>
+                <Link
+                  to="/recommended-writers"
+                  className="mt-5 inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                >
+                  Start Conversation
+                </Link>
               </div>
             </div>
           )}
@@ -286,3 +298,8 @@ const Messages = () => {
 };
 
 export default Messages;
+
+
+
+
+

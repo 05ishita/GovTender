@@ -271,9 +271,12 @@ const WriterDashboard = () => {
 
                       <p className="mt-1 text-xs text-slate-500">
                         {tender.category}
-                        {tender.location
-                          ? ` â€¢ ${tender.location}`
-                          : ""}
+                        {tender.location && (
+                          <>
+                            <span className="mx-1 inline-block h-1 w-1 rounded-full bg-slate-400 align-middle" aria-hidden="true" />
+                            <span>{tender.location}</span>
+                          </>
+                        )}
                       </p>
                     </div>
 

@@ -207,9 +207,9 @@ const Login = () => {
 
             <Link
               to="/"
-              className="mt-5 block text-center text-sm text-slate-400 hover:text-slate-700"
+              className="mt-5 block pb-[calc(2rem+env(safe-area-inset-bottom))] text-center text-sm text-slate-400 hover:text-slate-700"
             >
-              ← Back to homepage
+              Back to Home
             </Link>
           </div>
         </div>
