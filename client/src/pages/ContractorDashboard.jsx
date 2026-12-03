@@ -249,8 +249,9 @@ const ContractorDashboard = () => {
                     </h3>
 
                     <p className="mt-1 text-xs text-slate-500">
-                      {tender.category} â€¢{" "}
-                      {tender.applicationCount || 0} applications
+                      <span>{tender.category}</span>
+                      <span className="mx-1 inline-block h-1 w-1 rounded-full bg-slate-400 align-middle" aria-hidden="true" />
+                      <span>{tender.applicationCount || 0} applications</span>
                     </p>
                   </div>
 

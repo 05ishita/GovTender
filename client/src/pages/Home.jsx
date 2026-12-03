@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -135,17 +135,22 @@ const Home = () => {
             <div className="rounded-3xl border border-white/10 bg-white/10 p-5 shadow-2xl backdrop-blur">
               <div className="rounded-2xl border border-white/70 bg-white/80 p-6 shadow-2xl shadow-blue-950/10 backdrop-blur-xl">
 
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-slate-500">
-                      Sample Writer Profile
-                    </p>
-                    <h3 className="mt-1 text-xl font-bold">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-sm font-medium text-slate-500">
+                        Sample Writer Profile
+                      </p>
+                      <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-bold text-green-700">
+                        Sample Match
+                      </span>
+                    </div>
+                    <h3 className="mt-1 break-words text-lg font-bold sm:text-xl">
                       Technical RFP Specialist
                     </h3>
                   </div>
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 sm:h-12 sm:w-12">
                     <Users size={22} />
                   </div>
                 </div>
@@ -164,9 +169,7 @@ const Home = () => {
                     </p>
                   </div>
 
-                  <div className="ml-auto rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-700">
-                    Sample Match
-                  </div>
+
                 </div>
 
                 <div className="mt-6 grid grid-cols-3 gap-3">
@@ -180,9 +183,9 @@ const Home = () => {
                     <p className="mt-1 text-sm font-semibold">RFPs</p>
                   </div>
 
-                  <div className="rounded-xl bg-slate-50 p-3 text-center">
+                  <div className="min-w-0 rounded-xl bg-slate-50 p-2 text-center sm:p-3">
                     <p className="text-xs text-slate-500">Expertise</p>
-                    <p className="mt-1 text-sm font-semibold">Compliance</p>
+                    <p className="mt-1 break-words text-xs font-semibold sm:text-sm">Compliance</p>
                   </div>
                 </div>
 

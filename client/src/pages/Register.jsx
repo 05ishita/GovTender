@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -258,7 +258,7 @@ const Register = () => {
                     name="phone"
                     value={form.phone}
                     onChange={handleChange}
-                    placeholder="+91..."
+                    placeholder="+91 98765 43210"
                     className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                   />
                 </div>
@@ -304,9 +304,9 @@ const Register = () => {
 
             <Link
               to="/"
-              className="mt-5 block text-center text-sm text-slate-400 hover:text-slate-700"
+              className="mt-5 block pb-[calc(2rem+env(safe-area-inset-bottom))] text-center text-sm text-slate-400 hover:text-slate-700"
             >
-             Back to homepage
+             Back to Home
             </Link>
           </div>
         </div>
